@@ -1,0 +1,13 @@
+Domain(root): {sms}
+CandidateNewLeafSkillId: {candidate_id}
+
+CurrentLeafSkills:
+- {skill_id}: {name}. {description}
+...
+
+Question and options:
+{question}
+Options:
+- {choice_1}
+- {choice_2}
+...

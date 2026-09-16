@@ -1,0 +1,5 @@
+{question}
+Options:
+- {choice_1}
+- {choice_2}
+...

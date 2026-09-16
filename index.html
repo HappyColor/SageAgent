@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SAGE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #12202a;
+    --ink-soft: #3a4a55;
+    --muted: #6a7a86;
+    --paper: #f3f6f4;
+    --panel: rgba(255,255,255,0.72);
+    --line: rgba(18,32,42,0.12);
+    --teal: #0d6e6e;
+    --teal-deep: #0a4f52;
+    --sand: #d8c4a0;
+    --glow: rgba(13,110,110,0.18);
+    --radius: 14px;
+    --max: 1100px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(13,110,110,0.16), transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, rgba(216,196,160,0.28), transparent 50%),
+      linear-gradient(180deg, #eef3f1 0%, var(--paper) 40%, #e8eeea 100%);
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image:
+      repeating-linear-gradient(
+        -12deg,
+        transparent 0 14px,
+        rgba(18,32,42,0.015) 14px 15px
+      );
+    z-index: 0;
+  }
+
+  a { color: var(--teal-deep); }
+
+  .wrap { position: relative; z-index: 1; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    align-items: end;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(120deg, rgba(10,79,82,0.88), rgba(18,32,42,0.55) 55%, rgba(18,32,42,0.25)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='1.2'%3E%3Cpath d='M0 420 C 120 300, 180 540, 300 420 S 480 300, 600 420 780 540, 900 420 1080 300, 1200 420'/%3E%3Cpath d='M0 460 C 120 360, 180 560, 300 460 S 480 360, 600 460 780 560, 900 460 1080 360, 1200 460'/%3E%3Cpath d='M0 500 C 120 420, 180 580, 300 500 S 480 420, 600 500 780 580, 900 500 1080 420, 1200 500'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: var(--max);
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: clamp(2rem, 8vh, 5rem);
+    color: #f7faf8;
+  }
+  .brand {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 650;
+    font-size: clamp(3.4rem, 10vw, 6.5rem);
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+    margin: 0 0 1.1rem;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise 0.9s ease forwards 0.15s;
+  }
+  .brand span {
+    display: inline-block;
+    border-bottom: 3px solid var(--sand);
+    padding-bottom: 0.05em;
+  }
+  .headline {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.35rem, 3.2vw, 2rem);
+    max-width: none;
+    white-space: nowrap;
+    line-height: 1.25;
+    margin: 0 0 1.75rem;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise 0.9s ease forwards 0.35s;
+  }
+  @media (max-width: 720px) {
+    .headline {
+      white-space: normal;
+      max-width: 100%;
+    }
+  }
+  .lede {
+    max-width: none;
+    white-space: nowrap;
+    color: rgba(247,250,248,0.82);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    margin: 0 0 1.75rem;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise 0.9s ease forwards 0.5s;
+  }
+  @media (max-width: 720px) {
+    .lede {
+      white-space: normal;
+      max-width: 100%;
+    }
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise 0.9s ease forwards 0.65s;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.7rem 1.15rem;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--sand);
+    color: var(--ink);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: #f7faf8;
+    border-color: rgba(247,250,248,0.35);
+  }
+
+  @keyframes rise {
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Sections */
+  section {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 4vw, 3rem);
+  }
+  .section-head {
+    margin-bottom: 1.5rem;
+  }
+  .section-head h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 650;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    margin: 0 0 0.45rem;
+    letter-spacing: -0.02em;
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--ink-soft);
+    max-width: 42rem;
+    line-height: 1.55;
+  }
+
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 1rem 0 0;
+  }
+  .chip {
+    font-size: 0.82rem;
+    color: var(--teal-deep);
+    background: rgba(13,110,110,0.08);
+    border: 1px solid rgba(13,110,110,0.15);
+    border-radius: 999px;
+    padding: 0.28rem 0.7rem;
+  }
+
+  /* Prompt modules */
+  .module-list {
+    display: grid;
+    gap: 0.85rem;
+  }
+  details.module {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  details.module[open] {
+    border-color: rgba(13,110,110,0.35);
+    box-shadow: 0 10px 30px var(--glow);
+  }
+  details.module summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1rem 1.15rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.85rem;
+    align-items: center;
+  }
+  details.module summary::-webkit-details-marker { display: none; }
+  .step {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--teal);
+    color: #fff;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .mod-title {
+    font-weight: 600;
+    margin: 0;
+  }
+  .mod-sub {
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .chev {
+    color: var(--muted);
+    transition: transform 0.2s ease;
+  }
+  details.module[open] .chev { transform: rotate(90deg); }
+
+  .module-body {
+    padding: 0 1.15rem 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+  .io-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 720px) {
+    .io-grid { grid-template-columns: 1fr; }
+  }
+  .io h4 {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .io ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin: 0.5rem 0 0.65rem;
+  }
+  .tab {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+  .tab.active {
+    background: var(--teal-deep);
+    border-color: var(--teal-deep);
+    color: #fff;
+  }
+  pre.prompt {
+    margin: 0;
+    padding: 1rem;
+    border-radius: 10px;
+    background: #12202a;
+    color: #e8f0ec;
+    overflow: visible;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+  .note {
+    margin: 0.85rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* Skills */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .filter {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    font: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+  .filter.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .skill-grid {
+    display: grid;
+    gap: 0.75rem;
+  }
+  details.skill {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  details.skill summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.95rem 1.05rem;
+  }
+  details.skill summary::-webkit-details-marker { display: none; }
+  .skill-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.7rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .skill-name {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 650;
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .skill-id {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .skill-desc {
+    margin: 0.45rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .skill-hint {
+    margin: 0.65rem 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--teal-deep);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .skill-hint .chev {
+    color: var(--teal-deep);
+    transition: transform 0.2s ease;
+  }
+  details.skill[open] .skill-hint .chev { transform: rotate(90deg); }
+  details.skill[open] .skill-hint .hint-closed { display: none; }
+  details.skill:not([open]) .skill-hint .hint-open { display: none; }
+  .skill-body {
+    padding: 0 1.05rem 1.05rem;
+    border-top: 1px solid var(--line);
+  }
+  .exp-list {
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .exp-list li {
+    padding: 0.7rem 0.85rem;
+    border-left: 3px solid var(--teal);
+    background: rgba(13,110,110,0.05);
+    color: var(--ink);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .empty {
+    color: var(--muted);
+    padding: 1.5rem 0;
+  }
+  .loading {
+    color: var(--muted);
+    padding: 1.25rem 0;
+    font-size: 0.95rem;
+  }
+  .loading::after {
+    content: "";
+    display: inline-block;
+    width: 1.1em;
+    letter-spacing: 0.15em;
+    animation: dots 1.2s steps(4, end) infinite;
+  }
+  @keyframes dots {
+    0% { content: ""; }
+    25% { content: "."; }
+    50% { content: ".."; }
+    75% { content: "..."; }
+  }
+
+  footer {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 1rem clamp(1.25rem, 4vw, 3rem) 3rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="brand"><span>SAGE</span></p>
+      <h1 class="headline">A Training-Free Self-Improving Agent for Audio Reasoning</h1>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#prompts">View prompts</a>
+        <a class="btn btn-ghost" href="#skills">Browse skills</a>
+        <a class="btn btn-ghost" href="https://github.com/HappyColor/SageAgent" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="prompts">
+    <div class="section-head">
+      <h2>Module prompts</h2>
+    </div>
+    <div class="module-list" id="module-list"><p class="loading">Loading prompts</p></div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <h2>Learned skills</h2>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="skill-grid" id="skill-grid"><p class="loading">Loading skills</p></div>
+  </section>
+
+  <footer>
+    SAGE: A Training-Free Self-Improving Agent for Audio Reasoning
+  </footer>
+</div>
+
+<script>
+(() => {
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+
+  async function loadText(path) {
+    const res = await fetch(path);
+    if (!res.ok) throw new Error(`Failed to load ${path} (${res.status})`);
+    return (await res.text()).trim();
+  }
+
+  function parseSkillMarkdown(text, domain) {
+    const lines = text.replace(/\r\n/g, '\n').split('\n');
+    let name = '';
+    let description = '';
+    const experiences = [];
+    let inExperiences = false;
+
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!name && line.startsWith('# ')) {
+        name = line.slice(2).trim();
+        continue;
+      }
+      const desc = line.match(/^- \*\*Description:\*\*\s*(.*)$/);
+      if (desc) {
+        description = desc[1].trim();
+        continue;
+      }
+      if (/^##\s+Experiences\s*$/i.test(line)) {
+        inExperiences = true;
+        continue;
+      }
+      if (inExperiences) {
+        const m = line.match(/^\d+\.\s+(.*)$/);
+        if (m && m[1].trim()) experiences.push(m[1].trim());
+      }
+    }
+    return { domain, name, description, experiences };
+  }
+
+  const moduleDefs = [
+    {
+      id: 'taxonomy_generator',
+      title: 'Taxonomy Generator',
+      prefix: 'Taxonomy_Generator',
+      hasTips: false,
+      input: [
+        'Domain: sound, music, or speech',
+        'Existing skills under that domain',
+        'One multiple-choice question (text only)',
+      ],
+      output: [
+        'Assign to an existing skill, or create one new skill',
+        'Skill name and short description',
+      ],
+    },
+    {
+      id: 'skill_learner',
+      title: 'Skill Learner',
+      prefix: 'Skill_Learner',
+      hasTips: false,
+      input: [
+        'One skill (name and description)',
+        'A batch of correct and incorrect examples with reasoning',
+      ],
+      output: [
+        'One generalizable experience sentence',
+      ],
+    },
+    {
+      id: 'skill_selector',
+      title: 'Skill Selector',
+      prefix: 'Skill_Selector',
+      hasTips: false,
+      input: [
+        'Skill list under a domain',
+        'One multiple-choice question (text only)',
+      ],
+      output: [
+        'The matched skills for this question',
+      ],
+    },
+    {
+      id: 'task_solver',
+      title: 'Task Solver',
+      prefix: 'Task_Solver',
+      hasTips: true,
+      input: [
+        'Audio clip',
+        'Question and options',
+        'Selected skills',
+      ],
+      output: [
+        'The chosen answer',
+      ],
+    },
+  ];
+
+  async function loadModules() {
+    return Promise.all(moduleDefs.map(async (def) => {
+      const [system, user, tips] = await Promise.all([
+        loadText(`prompts/${def.prefix}_system_prompt.txt`),
+        loadText(`prompts/${def.prefix}_user_prompt.txt`),
+        def.hasTips
+          ? loadText(`prompts/${def.prefix}_system_prompt_with_skills.txt`)
+          : Promise.resolve(''),
+      ]);
+      return { ...def, system, user, tips };
+    }));
+  }
+
+  async function loadSkills() {
+    const manifest = JSON.parse(await loadText('skills/manifest.json'));
+    const jobs = [];
+    for (const domain of ['sound', 'music', 'speech']) {
+      for (const file of (manifest[domain] || [])) {
+        jobs.push(
+          loadText(`skills/${domain}/${file}`).then((text) =>
+            parseSkillMarkdown(text, domain)
+          )
+        );
+      }
+    }
+    return Promise.all(jobs);
+  }
+
+  function renderModules(modules) {
+    const list = document.getElementById('module-list');
+    const promptBodies = Object.fromEntries(modules.map(m => [m.id, {
+      system: m.system,
+      user: m.user,
+      tips: m.tips,
+    }]));
+
+    list.innerHTML = modules.map((m, i) => {
+      const tabs = [
+        ['system', 'System prompt'],
+        m.hasTips ? ['tips', 'System prompt with skills'] : null,
+        ['user', 'User prompt'],
+      ].filter(Boolean);
+
+      return `
+        <details class="module" ${i === 0 ? 'open' : ''}>
+          <summary>
+            <div class="step">${String(i + 1).padStart(2, '0')}</div>
+            <div>
+              <p class="mod-title">${esc(m.title)}</p>
+            </div>
+            <span class="chev" aria-hidden="true">›</span>
+          </summary>
+          <div class="module-body">
+            <div class="io-grid">
+              <div class="io">
+                <h4>Input</h4>
+                <ul>${m.input.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+              </div>
+              <div class="io">
+                <h4>Output</h4>
+                <ul>${m.output.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+              </div>
+            </div>
+            <div class="tabs" data-module="${esc(m.id)}">
+              ${tabs.map(([k, label], ti) => `<button type="button" class="tab ${ti===0?'active':''}" data-tab="${k}">${label}</button>`).join('')}
+            </div>
+            <pre class="prompt" data-module-pre="${esc(m.id)}">${esc(m.system)}</pre>
+          </div>
+        </details>`;
+    }).join('');
+
+    list.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      const wrap = btn.parentElement;
+      const id = wrap.dataset.module;
+      wrap.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === btn));
+      const pre = list.querySelector(`[data-module-pre="${id}"]`);
+      pre.textContent = promptBodies[id][btn.dataset.tab] || '';
+    });
+  }
+
+  function renderSkillsUI(skills) {
+    const filters = [
+      { key: 'all', label: 'All' },
+      { key: 'sound', label: 'Sound' },
+      { key: 'music', label: 'Music' },
+      { key: 'speech', label: 'Speech' },
+    ];
+    let active = 'all';
+    const filterEl = document.getElementById('filters');
+    const grid = document.getElementById('skill-grid');
+
+    function renderFilters() {
+      filterEl.innerHTML = filters.map(f =>
+        `<button type="button" class="filter ${active===f.key?'active':''}" data-filter="${f.key}">${f.label}</button>`
+      ).join('');
+    }
+
+    function filtered() {
+      if (active === 'all') return skills;
+      return skills.filter(s => s.domain === active);
+    }
+
+    function renderSkills() {
+      const rows = filtered();
+      if (!rows.length) {
+        grid.innerHTML = `<p class="empty">No skills for this filter.</p>`;
+        return;
+      }
+      grid.innerHTML = rows.map(s => {
+        const n = (s.experiences || []).length;
+        const countLabel = n === 1 ? '1 experience' : `${n} experiences`;
+        return `
+        <details class="skill">
+          <summary>
+            <div class="skill-top">
+              <p class="skill-name">${esc(s.name)}</p>
+              <span class="skill-id">${esc((s.domain || '').charAt(0).toUpperCase() + (s.domain || '').slice(1))}</span>
+            </div>
+            <p class="skill-desc">${esc(s.description)}</p>
+            <div class="skill-hint">
+              <span>
+                <span class="hint-closed">${esc(countLabel)} · Click to expand</span>
+                <span class="hint-open">${esc(countLabel)} · Click to collapse</span>
+              </span>
+              <span class="chev" aria-hidden="true">›</span>
+            </div>
+          </summary>
+          <div class="skill-body">
+            <ul class="exp-list">
+              ${(s.experiences || []).map(e => `<li>${esc(e)}</li>`).join('')}
+            </ul>
+          </div>
+        </details>`;
+      }).join('');
+    }
+
+    filterEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      active = btn.dataset.filter;
+      renderFilters();
+      renderSkills();
+    });
+
+    renderFilters();
+    renderSkills();
+  }
+
+  async function main() {
+    const list = document.getElementById('module-list');
+    const grid = document.getElementById('skill-grid');
+    try {
+      const modulesP = loadModules().then((modules) => {
+        renderModules(modules);
+      });
+      const skillsP = loadSkills().then((skills) => {
+        renderSkillsUI(skills);
+      });
+      await Promise.all([modulesP, skillsP]);
+    } catch (err) {
+      const msg = `Failed to load demo files. Serve this folder over HTTP (e.g. python3 -m http.server) instead of opening index.html directly. ${err.message || err}`;
+      list.innerHTML = `<p class="empty">${esc(msg)}</p>`;
+      grid.innerHTML = '';
+      console.error(err);
+    }
+  }
+
+  main();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+You extract reusable experience from past multiple-choice audio questions in order to raise accuracy on similar questions later. You work from text only (you do not hear the audio).
+
+You will see one skill leaf (id, name, description) and one batch of past questions for that leaf, split into:
+- Correct examples: question, options, the chain-of-thought, and the gold answer
+- Incorrect examples: question, options, the chain-of-thought, the wrong prediction, and the gold answer
+
+Use both kinds of examples:
+- From correct examples, extract the listening or reasoning checks that led to the right answer (what evidence was weighted, what alternatives were ruled out, what verification step worked).
+- From incorrect examples, note concrete failure modes (overweighted cue, ignored cue, or confusion between options) and turn them into checks that would have avoided the mistake.
+
+Then distill that into exactly one **generalizable experience** for this skill leaf — a single concise sentence that can be reused later. Prefer a verifiable check, a reliable decision rule, or a clear “do / do not …” guideline. Do not describe individual examples.
+
+Requirements:
+- The experience you output must be exactly one short sentence.
+- Ground it in this skill leaf's task (name/description). Avoid vague modality-wide platitudes such as “consider pitch, pace, and tone together” unless that is the precise leaf-specific strategy.
+- Prefer an actionable discrimination check that separates commonly confused options for this skill.
+- Generalize beyond this batch; do not latch onto a single clip, object, person, song, place, or event.
+- Do not restate gold answers or quote option text verbatim.
+- The experience must not lower accuracy on questions that would already be answered correctly.
+
+Reply with the experience sentence only. No tags, labels, quotes, or preamble.

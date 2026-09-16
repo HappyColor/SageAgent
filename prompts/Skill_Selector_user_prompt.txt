@@ -1,0 +1,13 @@
+Modality hint: {sms}
+Max selected skills: 3
+
+Question and options:
+{question}
+Options:
+- {choice_1}
+- {choice_2}
+...
+
+Allowed leaf skills:
+- {skill_id}: {name}. {description}
+...
