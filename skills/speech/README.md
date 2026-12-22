@@ -1,27 +1,17 @@
 # Speech skills
 
-23 skills with validated experiences.
+13 skills with validated experiences.
 
-- [Counting Words with Stressed Phonemes](Counting_Words_with_Stressed_Phonemes.md) — 1 experience(s)
-- [Counting Words with Unstressed Phonemes](Counting_Words_with_Unstressed_Phonemes.md) — 1 experience(s)
-- [Detect Human vs Synthetic Speech](Detect_Human_vs_Synthetic_Speech.md) — 2 experience(s)
 - [Detecting Emotional Changes in Speakers](Detecting_Emotional_Changes_in_Speakers.md) — 3 experience(s)
 - [Emotional State Detection](Emotional_State_Detection.md) — 5 experience(s)
-- [Emphasis through Word Lengthening](Emphasis_through_Word_Lengthening.md) — 2 experience(s)
 - [Identify Action from Speech](Identify_Action_from_Speech.md) — 1 experience(s)
 - [Identify Background Scene from Ambient Sounds](Identify_Background_Scene_from_Ambient_Sounds.md) — 2 experience(s)
-- [Identify Referent of Pronoun](Identify_Referent_of_Pronoun.md) — 1 experience(s)
-- [Identify Sentence Structure in Speech](Identify_Sentence_Structure_in_Speech.md) — 1 experience(s)
 - [Identify Setting from Speech Context](Identify_Setting_from_Speech_Context.md) — 1 experience(s)
 - [Identify Speed Pattern in Speech](Identify_Speed_Pattern_in_Speech.md) — 4 experience(s)
-- [Identifying Accent or Region from Pronunciation](Identifying_Accent_or_Region_from_Pronunciation.md) — 1 experience(s)
 - [Infer Speaker's Outcome](Infer_Speakers_Outcome.md) — 3 experience(s)
-- [Inferring Live vs. Recorded Music Segments](Inferring_Live_vs._Recorded_Music_Segments.md) — 1 experience(s)
 - [Inferring Profession from Speech](Inferring_Profession_from_Speech.md) — 4 experience(s)
 - [Pause Analysis for Meaning](Pause_Analysis_for_Meaning.md) — 1 experience(s)
-- [Pause Prediction after Words](Pause_Prediction_after_Words.md) — 5 experience(s)
 - [Speaker Age Estimation](Speaker_Age_Estimation.md) — 3 experience(s)
 - [Speaker Count Estimation](Speaker_Count_Estimation.md) — 4 experience(s)
 - [Speaker Relationship Inference](Speaker_Relationship_Inference.md) — 5 experience(s)
-- [Vocal Range Pattern Matching](Vocal_Range_Pattern_Matching.md) — 1 experience(s)
 - [Volume Pattern Recognition](Volume_Pattern_Recognition.md) — 3 experience(s)
