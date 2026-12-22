@@ -1,9 +1,3 @@
-# SAGE
-
-A Training-Free Self-Improving Agent for Audio Reasoning.
-
-**Demo:** https://happycolor.github.io/SageAgent/
-
 ## Layout
 
 ```

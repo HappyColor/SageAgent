@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SAGE</title>
+<title>AuHa: Inference-Time Skill Harness Optimization for Audio Reasoning</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -100,7 +100,7 @@
     font-weight: 500;
     font-size: clamp(1.35rem, 3.2vw, 2rem);
     max-width: none;
-    white-space: nowrap;
+    white-space: normal;
     line-height: 1.25;
     margin: 0 0 1.75rem;
     opacity: 0;
@@ -456,12 +456,11 @@
   <header class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-inner">
-      <p class="brand"><span>SAGE</span></p>
-      <h1 class="headline">A Training-Free Self-Improving Agent for Audio Reasoning</h1>
+      <p class="brand"><span>AuHa</span></p>
+      <h1 class="headline">Inference-Time Skill Harness Optimization for Audio Reasoning</h1>
       <div class="cta-row">
         <a class="btn btn-primary" href="#prompts">View prompts</a>
         <a class="btn btn-ghost" href="#skills">Browse skills</a>
-        <a class="btn btn-ghost" href="https://github.com/HappyColor/SageAgent" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </header>
@@ -482,7 +481,7 @@
   </section>
 
   <footer>
-    SAGE: A Training-Free Self-Improving Agent for Audio Reasoning
+    AuHa: Inference-Time Skill Harness Optimization for Audio Reasoning
   </footer>
 </div>
 
@@ -559,7 +558,7 @@
     },
     {
       id: 'skill_selector',
-      title: 'Skill Selector',
+      title: 'Skill Router',
       prefix: 'Skill_Selector',
       hasTips: false,
       input: [
@@ -572,7 +571,7 @@
     },
     {
       id: 'task_solver',
-      title: 'Task Solver',
+      title: 'Basic Inference Prompt',
       prefix: 'Task_Solver',
       hasTips: true,
       input: [
