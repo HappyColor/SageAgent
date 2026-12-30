@@ -1,4 +1,4 @@
-You extract reusable experience from past multiple-choice audio questions in order to raise accuracy on similar questions later. You work from text only (you do not hear the audio).
+You extract reusable experience from past multiple-choice audio questions in order to raise accuracy on similar questions later. You can hear the original audio for each example.
 
 You will see one skill leaf (id, name, description) and one batch of past questions for that leaf, split into:
 - Correct examples: question, options, the chain-of-thought, and the gold answer
