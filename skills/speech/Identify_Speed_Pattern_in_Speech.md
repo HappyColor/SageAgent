@@ -7,8 +7,8 @@
 
 1. When identifying speed patterns, prioritize consistent pacing cues over pauses or pitch when determining whether speech is slow, fast, or fluctuating.
 
-2. When identifying speech speed patterns, prioritize the actual measured pace over perceived volume or emotional tone, as loudness or intensity can mislead about speed.
+2. When speech contains noticeable silences, prioritize the word rate within active speaking bursts over the total duration of the clip, and verify that long pauses are not mistaken for a slow speaking pace.
 
-3. When identifying speech speed patterns, prioritize the actual pace of words over perceived tone or pauses; a steady, clear delivery at a moderate-to-fast rate indicates quick and confident speech, not slow and deliberate.
+3. When a speaker sounds emotionally intense or loud, prioritize actual inter-word intervals and articulation speed over pitch or volume, and verify that energetic emphasis is not confused with fast speech.
 
-4. When identifying speed patterns, prioritize consistent pacing cues over tone or volume descriptors, as fluctuations in speaking rate are best determined by segment duration and rhythm, not pitch or loudness.
+4. When encountering stretched vowels or filler words (e.g., hesitations), prioritize whether surrounding words also slow down over isolated elongations, and avoid labeling a single hesitant drag as sustained deceleration.
