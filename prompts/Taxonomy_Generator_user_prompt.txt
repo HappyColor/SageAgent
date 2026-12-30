@@ -11,3 +11,4 @@ Options:
 - {choice_1}
 - {choice_2}
 ...
+{audio}
